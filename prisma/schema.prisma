@@ -1,0 +1,40 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String  @id @default(cuid())
+  studentId    String  @unique // "admin" for TA, or actual student ID
+  firstName    String?
+  lastName     String?
+  passwordHash String
+  role         String  @default("STUDENT") // "ADMIN" or "STUDENT"
+  
+  grades       Grade[]
+}
+
+model Lab {
+  id        String   @id @default(cuid())
+  name      String   
+  createdAt DateTime @default(now())
+  
+  grades    Grade[]
+}
+
+model Grade {
+  id        String   @id @default(cuid())
+  userId    String
+  labId     String
+  status    String   @default("PENDING") // PENDING, COMPLETED, LATE, MISSED
+  score     Float?   
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lab       Lab      @relation(fields: [labId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, labId])
+}
