@@ -202,11 +202,11 @@ export default function AdminStudentTable({ labs: initialLabs, initialStudents }
         .lab-tabs { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem; scrollbar-width: thin; }
         .lab-tab {
           padding: 0.6rem 1.2rem; border-radius: 8px;
-          background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border);
+          background: var(--input-bg); border: 1px solid var(--glass-border);
           color: var(--text-secondary); cursor: pointer; white-space: nowrap;
           transition: all 0.2s ease; font-size: 0.875rem;
         }
-        .lab-tab:hover { border-color: rgba(255,255,255,0.2); color: var(--text-primary); }
+        .lab-tab:hover { border-color: var(--text-secondary); color: var(--text-primary); }
         .lab-tab.active { background: var(--accent); border-color: var(--accent); color: white; box-shadow: 0 0 15px var(--accent-glow); }
 
         .lab-header { display: flex; align-items: center; }
@@ -229,7 +229,7 @@ export default function AdminStudentTable({ labs: initialLabs, initialStudents }
         .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; }
         .stat-card {
           display: flex; align-items: center; gap: 0.75rem; padding: 1rem;
-          background: rgba(15, 23, 42, 0.4); border: 1px solid var(--glass-border); border-radius: 12px;
+          background: var(--input-bg); border: 1px solid var(--glass-border); border-radius: 12px;
         }
         .stat-icon {
           width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
@@ -251,10 +251,10 @@ export default function AdminStudentTable({ labs: initialLabs, initialStudents }
         .student-list { display: flex; flex-direction: column; gap: 0.5rem; }
         .student-row {
           display: flex; justify-content: space-between; align-items: center;
-          padding: 1rem 1.25rem; background: rgba(15, 23, 42, 0.3);
+          padding: 1rem 1.25rem; background: var(--input-bg);
           border: 1px solid var(--glass-border); border-radius: 10px; transition: all 0.15s ease;
         }
-        .student-row:hover { background: rgba(15, 23, 42, 0.5); border-color: rgba(255,255,255,0.15); }
+        .student-row:hover { background: var(--row-hover); border-color: var(--text-secondary); }
         .student-info { display: flex; gap: 1.5rem; align-items: center; }
         .student-id { font-weight: 600; font-family: monospace; font-size: 0.95rem; color: #60a5fa; }
         .student-name { color: var(--text-secondary); font-size: 0.9rem; }
