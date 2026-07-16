@@ -46,6 +46,18 @@ When a new week begins, you need to create a new lab for tracking.
 ### 5. Exporting Grades
 At any time, you can click the **Export CSV** button at the top right of the Admin Dashboard to download a complete, up-to-date spreadsheet of all students and their grades for every lab.
 
+### 6. Check Queue (Seat Map)
+Students who finish an assignment can call a TA to their seat — no login needed:
+1. From the public dashboard, students open **Check Queue** (`/queue`).
+2. They tap their seat on the 8×10 room map (seats 1–80), search their name in the roster, and confirm to join the FIFO queue.
+3. Seat colors: free, 🟡 waiting, 🔵 being checked (pulsing). The page auto-refreshes every few seconds.
+4. TAs manage the **Live Queue** panel on the Admin Dashboard:
+   - 🔔 **Call** — mark that a TA is on the way (seat pulses blue for the student).
+   - ✅ **Done** — finishes the check: the student's grade for the selected lab is saved as `COMPLETED` and the entry leaves the queue. Pick which lab "Done" writes to with the dropdown at the top of the panel (defaults to the newest lab).
+   - ❌ **Remove** — kicks the entry without touching any grades.
+   - **Clear Queue** — wipe all entries (e.g. at the end of a session); grades are untouched.
+5. Students **cannot** remove themselves — only a TA can, so mistaken joins are fixed from the admin panel. One active entry per seat and per student is enforced.
+
 ---
 
 ## 💻 Tech Stack

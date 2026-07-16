@@ -14,6 +14,18 @@ export default function AdminStudentTable({ labs: initialLabs, initialStudents }
   const [editName, setEditName] = useState('');
   const router = useRouter();
 
+  // Adopt fresh server data whenever a router.refresh() delivers new props
+  // (e.g. the Live Queue panel marking a grade COMPLETED, or its 4s polling).
+  const [prevProps, setPrevProps] = useState({ initialStudents, initialLabs });
+  if (prevProps.initialStudents !== initialStudents || prevProps.initialLabs !== initialLabs) {
+    setPrevProps({ initialStudents, initialLabs });
+    setStudents(initialStudents);
+    setLabs(initialLabs);
+    if (!initialLabs.some(l => l.id === selectedLabId) && initialLabs.length > 0) {
+      setSelectedLabId(initialLabs[0].id);
+    }
+  }
+
   const selectedLab = labs.find(l => l.id === selectedLabId);
 
   const filteredStudents = students.filter(student => 

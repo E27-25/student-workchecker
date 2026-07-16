@@ -14,8 +14,9 @@ model User {
   lastName     String?
   passwordHash String
   role         String  @default("STUDENT") // "ADMIN" or "STUDENT"
-  
+
   grades       Grade[]
+  queueEntries QueueEntry[]
 }
 
 model Lab {
@@ -24,6 +25,16 @@ model Lab {
   createdAt DateTime @default(now())
   
   grades    Grade[]
+}
+
+model QueueEntry {
+  id        String   @id @default(cuid())
+  seat      Int      @unique // one active entry per seat
+  userId    String   @unique // one active entry per student
+  status    String   @default("WAITING") // WAITING or IN_PROGRESS
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
 model Grade {

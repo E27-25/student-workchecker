@@ -1,6 +1,6 @@
 import { db } from '@/lib/db';
 import Link from 'next/link';
-import { FiLock } from 'react-icons/fi';
+import { FiLock, FiUserCheck } from 'react-icons/fi';
 import PublicStudentTable from '@/components/PublicStudentTable';
 import ThemeToggle from '@/components/ThemeToggle';
 
@@ -23,6 +23,9 @@ export default async function PublicDashboard() {
         </div>
         <div className="flex gap-4" style={{ alignItems: 'center' }}>
           <ThemeToggle />
+          <Link href="/queue" className="btn btn-primary">
+            <FiUserCheck style={{ marginRight: '8px' }} /> Check Queue
+          </Link>
           <Link href="/login" className="btn btn-secondary">
             <FiLock style={{ marginRight: '8px' }} /> TA Login
           </Link>

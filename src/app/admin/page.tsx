@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { logout } from '@/app/actions/auth';
 import { FiLogOut, FiDownload } from 'react-icons/fi';
 import AdminStudentTable from '@/components/AdminStudentTable';
+import AdminQueuePanel from '@/components/AdminQueuePanel';
 import CreateLabForm from '@/components/CreateLabForm';
 import ThemeToggle from '@/components/ThemeToggle';
 
@@ -24,6 +25,12 @@ async function AdminDashboardData() {
     where: { role: 'STUDENT' },
     include: { grades: true },
     orderBy: { studentId: 'asc' }
+  });
+  const queueEntries = await db.queueEntry.findMany({
+    include: {
+      user: { select: { studentId: true, firstName: true, lastName: true } },
+    },
+    orderBy: { createdAt: 'asc' },
   });
 
   return (
@@ -47,6 +54,10 @@ async function AdminDashboardData() {
       <section className="glass-panel p-6 mb-8">
         <h3 className="mb-4">Create New Lab</h3>
         <CreateLabForm />
+      </section>
+
+      <section className="glass-panel p-6 mb-8">
+        <AdminQueuePanel entries={queueEntries} labs={labs} />
       </section>
 
       <section className="glass-panel p-6">
